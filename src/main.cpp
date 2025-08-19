@@ -13,7 +13,7 @@ uint8_t params[paramNumber] = {
 
 };
 
-int i = 0
+int i = 0;
 
 void setup()
 {
@@ -27,9 +27,8 @@ void setup()
 
 void loop()
 {
-  oled.clear();
-
-  oled.print("Count:" + i);
+  oled.home();
+  oled.print("Count:" + (String)i);
 
   i++;
 

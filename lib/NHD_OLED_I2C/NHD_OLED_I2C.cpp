@@ -24,7 +24,7 @@ void NHD_OLED_I2C::begin()
     write4bits(0x02 << 4);
 
     uint8_t _displayfunction = LCD_4BITMODE | LCD_2LINE | LCD_5x8DOTS;
-    uint8_t _displaycontrol = LCD_DISPLAYON | LCD_CURSORON | LCD_BLINKON;
+    uint8_t _displaycontrol = LCD_DISPLAYON | LCD_CURSOROFF | LCD_BLINKOFF;
 
     command(LCD_FUNCTIONSET | _displayfunction);
     command(LCD_DISPLAYCONTROL | _displaycontrol);
@@ -33,20 +33,24 @@ void NHD_OLED_I2C::begin()
     uint8_t _displaymode = LCD_ENTRYLEFT | LCD_ENTRYSHIFTDECREMENT;
     command(LCD_ENTRYMODESET | _displaymode);
 
-    command(LCD_RETURNHOME); // set cursor position to zero
-    delayMicroseconds(2000);
+    
 }
 
 void NHD_OLED_I2C::extenderSend(uint8_t val)
 {
     Wire.beginTransmission(_address);
-    Wire.write((int)val | LCD_NOBACKLIGHT);
+    Wire.write((int)val | LCD_BACKLIGHT);
     Wire.endTransmission();
 }
 
 void NHD_OLED_I2C::clear()
 {
     command(LCD_CLEARDISPLAY);
+    delayMicroseconds(2000);
+}
+void NHD_OLED_I2C::home()
+{
+    command(LCD_RETURNHOME);
     delayMicroseconds(2000);
 }
 

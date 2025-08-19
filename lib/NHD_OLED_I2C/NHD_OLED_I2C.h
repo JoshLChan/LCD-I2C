@@ -81,6 +81,7 @@ public:
     virtual size_t write(uint8_t value);
 
     void clear();
+    void home();
 
 private:
     void extenderSend(uint8_t val);
